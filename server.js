@@ -7,10 +7,10 @@ const app = express();
 const prisma = new PrismaClient();
 const PORT = 3000;
 
-app.use(express.json()); // Supaya bisa baca JSON dari frontend
-app.use(express.static('public')); // Menyajikan file HTML
+app.use(express.json()); 
+app.use(express.static('public')); 
 
-// Endpoint Register
+
 app.post('/register', async (req, res) => {
     const { email, password } = req.body;
     const serverId = os.hostname();
@@ -18,7 +18,6 @@ app.post('/register', async (req, res) => {
     try {
         const user = await prisma.user.create({
             data: { email, password } 
-            // Catatan: Di real world, password WAJIB di-hash (pake bcrypt)
         });
         res.json({ message: `Sukses daftar: ${user.email}`, serverId });
     } catch (error) {
@@ -26,7 +25,6 @@ app.post('/register', async (req, res) => {
     }
 });
 
-// Endpoint Login
 app.post('/login', async (req, res) => {
     const { email, password } = req.body;
     const serverId = os.hostname();

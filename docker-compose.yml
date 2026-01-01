@@ -13,7 +13,7 @@ services:
   nodejs-app:
     build: .
     environment:
-      - DATABASE_URL=postgresql://postgres:Pratamarya1@@db:5432/belajarscaling
+      - DATABASE_URL=postgresql://postgres:inipwluisisendiriaja@db:5432/belajarscaling1
     depends_on:
       - db
 
@@ -21,8 +21,8 @@ services:
     image: postgres:15-alpine
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: Pratamarya1@
-      POSTGRES_DB: belajarscaling
+      POSTGRES_PASSWORD: inipwluisisendiriaja
+      POSTGRES_DB: belajarscaling1
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
